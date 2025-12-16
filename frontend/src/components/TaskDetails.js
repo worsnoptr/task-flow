@@ -34,13 +34,13 @@ const TaskDetails = ({
   const getStatusColor = (status) => {
     switch (status) {
       case 'todo':
-        return '#e74c3c';
+        return 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
       case 'in-progress':
-        return '#f39c12';
+        return 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)';
       case 'done':
-        return '#27ae60';
+        return 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
       default:
-        return '#95a5a6';
+        return 'linear-gradient(135deg, #64748b 0%, #475569 100%)';
     }
   };
 
@@ -94,7 +94,7 @@ const TaskDetails = ({
           <h3>{task.title}</h3>
           <div 
             className="status-badge" 
-            style={{ backgroundColor: getStatusColor(task.status) }}
+            style={{ background: getStatusColor(task.status) }}
           >
             {getStatusLabel(task.status)}
           </div>

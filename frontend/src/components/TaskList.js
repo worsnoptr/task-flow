@@ -13,13 +13,13 @@ const TaskList = ({
   const getStatusColor = (status) => {
     switch (status) {
       case 'todo':
-        return '#e74c3c';
+        return { main: '#ef4444', dark: '#dc2626' };
       case 'in-progress':
-        return '#f39c12';
+        return { main: '#f59e0b', dark: '#d97706' };
       case 'done':
-        return '#27ae60';
+        return { main: '#10b981', dark: '#059669' };
       default:
-        return '#95a5a6';
+        return { main: '#64748b', dark: '#475569' };
     }
   };
 
@@ -50,9 +50,17 @@ const TaskList = ({
   const renderTaskColumn = (status, taskList) => {
     if (status === 'archived' && taskList.length === 0) return null;
 
+    const colors = getStatusColor(status);
+
     return (
       <div key={status} className="task-column">
-        <div className="column-header" style={{ backgroundColor: getStatusColor(status) }}>
+        <div 
+          className="column-header" 
+          style={{ 
+            '--header-color': colors.main,
+            '--header-color-dark': colors.dark
+          }}
+        >
           <h3>{getStatusLabel(status)}</h3>
           <span className="task-count">{taskList.length}</span>
         </div>
